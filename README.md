@@ -1,6 +1,6 @@
 # Minisceongo Creek bank erosion
 
-**A desktop study, built only from free public data, of how far the south bank of the "M" bend of Minisceongo Creek in West Haverstraw, New York moved between two public lidar flights: one for the U.S. Geological Survey in November 2011 and one for New York State in April 2022. It comes with an animated walk-through of every step and a project assistant that answers questions from the study notes.**
+**A desktop study, built only from free public data, of how far the south bank of the "M" bend of Minisceongo Creek in West Haverstraw, New York moved between two public lidar flights: one for the U.S. Geological Survey in November 2011 and one for New York State in April 2022. It comes with an animated walk-through of every step and a project assistant: an open language model (Qwen or Llama) that runs on your own computer and answers questions only from the study notes.**
 
 **[Open the walk-through and the assistant](https://faisal-b-ashraf.github.io/minisceongo-creek-erosion/)**
 
@@ -69,10 +69,16 @@ These are combined into one limit per station at 95% confidence: 1.3 to 2.2 ft, 
 
 ## The project assistant
 
-The panel beside the animation answers questions about whatever is on screen, for example "Why use 40-ft squares?" or "What does the fit score measure?".
+The panel beside the animation is an open language model that answers questions about whatever is on screen, for example "Why use 40-ft squares?" or "What does the fit score measure?". The models are free to download and run on your own computer. No account or paid service is needed.
+
+| Where the model runs | Open models offered | What it needs |
+|---|---|---|
+| On your computer, through [Ollama](https://ollama.com) (the default) | Qwen3.5 4B (recommended, 3.4 GB), Qwen3.5 9B (6.6 GB), Qwen3 8B (5.2 GB) | Ollama, a free, open-source program. On Windows the page offers a small setup file that installs and starts it. The page then downloads the model once. |
+| Inside the browser | Qwen3.5 9B, 4B and 2B, Llama 3.1 8B, Llama 3.2 3B (1.0 to 4.7 GB) | Chrome or Edge, which run the model on the computer's graphics card (WebGPU) |
+| On your own model server | Any model it serves | An OpenAI-compatible chat address, such as LM Studio or llama.cpp |
 
 - **It answers only from the study notes.** The notes ([`docs/knowledge/knowledge_base.md`](docs/knowledge/knowledge_base.md)) are split into short passages. A keyword search picks the passages that best match the question and the current step, and only those are given to the language model. The passages used are listed under each answer.
-- **The model runs on your side.** There are three choices. On your own computer through [Ollama](https://ollama.com), a free, open-source program: on Windows the page offers a small setup file that installs and starts it, and the page then downloads the model once. Inside the browser, which needs WebGPU (Chrome or Edge). Or on your own model server, anything with an OpenAI-compatible chat address such as LM Studio or llama.cpp. With the first two, questions never leave your computer.
+- **Questions stay on your computer** with the first two choices.
 - **It still works without a model.** The page then shows the best-matching notes instead of a written answer.
 - **It also runs from the command line:** `python assistant/ask.py "Why use 40-ft squares?"`
 
